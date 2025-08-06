@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "489530979073",
+    "project_id": "vestilo",
+    "storage_bucket": "vestilo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:489530979073:android:6718b06de9fd353529a100",
+        "android_client_info": {
+          "package_name": "com.pacosotelo.vestilo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBK5dxF_rdixqJH8R0aHe-sesdDu4cZxxg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

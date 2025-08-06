@@ -1,12 +1,17 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vestilo_app/config/app_theme.dart';
+import 'package:vestilo_app/firebase_options.dart';
 import 'package:vestilo_app/utils/app_logger.dart';
 import 'services/storage_service.dart';
 import 'router/app_router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Initialize storage service
   await StorageService.init();
