@@ -1,4 +1,4 @@
-package com.example.vestilo_app
+package com.pacosotelo.vestilo
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -53,7 +53,7 @@ class _VestiloAppState extends ConsumerState<VestiloApp> with WidgetsBindingObse
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
       },
-      child: MaterialApp.router(title: 'Vestilo App', theme: appTheme, routerConfig: router, debugShowCheckedModeBanner: false),
+      child: MaterialApp.router(title: 'Vestílo', theme: appTheme, routerConfig: router, debugShowCheckedModeBanner: false),
     );
   }
 }
