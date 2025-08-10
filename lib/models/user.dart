@@ -1,34 +1,21 @@
-import 'package:json_annotation/json_annotation.dart';
-
-part 'user.g.dart';
-
-@JsonSerializable()
 class User {
   final int id;
   final String email;
-  final String firstName;
-  final String lastName;
-  final bool isActive;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  final String name;
+  final String phone;
+  final List<String> roles;
+  final String token;
 
-  User({
-    required this.id,
-    required this.email,
-    required this.firstName,
-    required this.lastName,
-    required this.isActive,
-    required this.createdAt,
-    required this.updatedAt,
-  });
+  User({required this.id, required this.email, required this.name, required this.phone, required this.roles, required this.token});
 
-  String get fullName => '$firstName $lastName';
+  factory User.fromJson(Map<String, dynamic> json) => User(
+    id: json["id"],
+    email: json["email"],
+    name: json["name"],
+    phone: json["phone"],
+    roles: List<String>.from(json["roles"].map((x) => x)),
+    token: json["token"],
+  );
 
-  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
-  Map<String, dynamic> toJson() => _$UserToJson(this);
-
-  @override
-  String toString() {
-    return 'User(id: $id, email: $email, fullName: $fullName)';
-  }
+  Map<String, dynamic> toJson() => {"id": id, "email": email, "name": name, "phone": phone, "roles": List<dynamic>.from(roles.map((x) => x)), "token": token};
 }
