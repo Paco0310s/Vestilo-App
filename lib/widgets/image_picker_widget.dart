@@ -1,14 +1,85 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:vestilo_app/widgets/app_colors.dart';
 
 class ImagePickerWidget extends StatelessWidget {
   final List<File> images;
-  final VoidCallback onAddImage;
+  final Function(ImageSource) onAddImageFromSource;
   final Function(int) onRemoveImage;
   final int maxImages;
 
-  const ImagePickerWidget({super.key, required this.images, required this.onAddImage, required this.onRemoveImage, this.maxImages = 5});
+  const ImagePickerWidget({super.key, required this.images, required this.onAddImageFromSource, required this.onRemoveImage, this.maxImages = 5});
+
+  void _showImageSourceDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          decoration: const BoxDecoration(
+            color: AppColors.kWhite,
+            borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+          ),
+          child: SafeArea(
+            child: Wrap(
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      // Handle indicator
+                      Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(color: AppColors.kCoolGray.withOpacity(0.3), borderRadius: BorderRadius.circular(2)),
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Title
+                      const Text(
+                        'Seleccionar imagen desde:',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.kDarkOlive),
+                      ),
+                      const SizedBox(height: 24),
+
+                      // Options
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          // Camera option
+                          _ImageSourceOption(
+                            icon: Icons.camera_alt_outlined,
+                            label: 'Cámara',
+                            onTap: () {
+                              Navigator.of(context).pop();
+                              onAddImageFromSource(ImageSource.camera);
+                            },
+                          ),
+
+                          // Gallery option
+                          _ImageSourceOption(
+                            icon: Icons.photo_library_outlined,
+                            label: 'Galería',
+                            onTap: () {
+                              Navigator.of(context).pop();
+                              onAddImageFromSource(ImageSource.gallery);
+                            },
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +123,7 @@ class ImagePickerWidget extends StatelessWidget {
               // Botón para agregar imagen
               if (images.length < maxImages)
                 InkWell(
-                  onTap: onAddImage,
+                  onTap: () => _showImageSourceDialog(context),
                   borderRadius: BorderRadius.circular(8),
                   child: Container(
                     height: 100,
@@ -71,7 +142,7 @@ class ImagePickerWidget extends StatelessWidget {
                           'Agregar Imagen',
                           style: TextStyle(color: AppColors.kWarmTan, fontWeight: FontWeight.w600),
                         ),
-                        Text('Toca para seleccionar', style: TextStyle(color: AppColors.kWarmTan, fontSize: 12)),
+                        Text('Cámara o Galería', style: TextStyle(color: AppColors.kWarmTan, fontSize: 12)),
                       ],
                     ),
                   ),
@@ -92,6 +163,46 @@ class ImagePickerWidget extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ImageSourceOption extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const _ImageSourceOption({required this.icon, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: 120,
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+        decoration: BoxDecoration(
+          color: AppColors.kWarmTan.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.kWarmTan.withOpacity(0.3), width: 1),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: const BoxDecoration(color: AppColors.kWarmTan, shape: BoxShape.circle),
+              child: Icon(icon, color: AppColors.kWhite, size: 24),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              label,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.kDarkOlive),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

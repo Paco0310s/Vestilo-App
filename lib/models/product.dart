@@ -2,8 +2,6 @@ import 'dart:io';
 
 enum ProductStatus { IN_STOCK, ASSIGNED, SOLD, RETURNED }
 
-enum PaymentMethod { CASH, TRANSFER, CARD }
-
 extension ProductStatusExtension on ProductStatus {
   String get displayName {
     switch (this) {
@@ -23,23 +21,6 @@ extension ProductStatusExtension on ProductStatus {
   }
 }
 
-extension PaymentMethodExtension on PaymentMethod {
-  String get displayName {
-    switch (this) {
-      case PaymentMethod.CASH:
-        return 'Efectivo';
-      case PaymentMethod.TRANSFER:
-        return 'Transferencia';
-      case PaymentMethod.CARD:
-        return 'Tarjeta';
-    }
-  }
-
-  String get value {
-    return name;
-  }
-}
-
 class Product {
   final int? id;
   final String name;
@@ -49,7 +30,6 @@ class Product {
   final double purchasePrice;
   final double salePrice;
   final ProductStatus status;
-  final PaymentMethod paymethod;
   final List<File> images;
 
   Product({
@@ -61,7 +41,6 @@ class Product {
     required this.purchasePrice,
     required this.salePrice,
     required this.status,
-    required this.paymethod,
     required this.images,
   });
 
@@ -74,7 +53,6 @@ class Product {
     double? purchasePrice,
     double? salePrice,
     ProductStatus? status,
-    PaymentMethod? paymethod,
     List<File>? images,
   }) {
     return Product(
@@ -86,13 +64,12 @@ class Product {
       purchasePrice: purchasePrice ?? this.purchasePrice,
       salePrice: salePrice ?? this.salePrice,
       status: status ?? this.status,
-      paymethod: paymethod ?? this.paymethod,
       images: images ?? this.images,
     );
   }
 
   factory Product.empty() {
-    return Product(name: '', color: '', purchasePrice: 0.0, salePrice: 0.0, status: ProductStatus.IN_STOCK, paymethod: PaymentMethod.CASH, images: []);
+    return Product(name: '', color: '', purchasePrice: 0.0, salePrice: 0.0, status: ProductStatus.IN_STOCK, images: []);
   }
 
   Map<String, dynamic> toJson() {
@@ -105,7 +82,6 @@ class Product {
       'purchase_price': purchasePrice,
       'sale_price': salePrice,
       'status': status.value,
-      'paymethod': paymethod.value,
       // Note: images would need special handling for API upload
     };
   }

@@ -255,43 +255,22 @@ class _AddProductViewState extends ConsumerState<AddProductView> {
 
               const Gap(20),
 
-              // Estado y método de pago
+              // Estado
               _SectionCard(
-                title: 'Estado y Pago',
+                title: 'Estado del Producto',
                 icon: Icons.settings_outlined,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppDropdownField<ProductStatus>(
-                          label: 'Estado',
-                          value: state.product.status,
-                          required: true,
-                          items: ProductStatus.values,
-                          itemBuilder: (status) => status.displayName,
-                          onChanged: (status) {
-                            if (status != null) {
-                              notifier.updateStatus(status);
-                            }
-                          },
-                        ),
-                      ),
-                      const Gap(16),
-                      Expanded(
-                        child: AppDropdownField<PaymentMethod>(
-                          label: 'Método de Pago',
-                          value: state.product.paymethod,
-                          required: true,
-                          items: PaymentMethod.values,
-                          itemBuilder: (method) => method.displayName,
-                          onChanged: (method) {
-                            if (method != null) {
-                              notifier.updatePaymentMethod(method);
-                            }
-                          },
-                        ),
-                      ),
-                    ],
+                  AppDropdownField<ProductStatus>(
+                    label: 'Estado',
+                    value: state.product.status,
+                    required: true,
+                    items: ProductStatus.values,
+                    itemBuilder: (status) => status.displayName,
+                    onChanged: (status) {
+                      if (status != null) {
+                        notifier.updateStatus(status);
+                      }
+                    },
                   ),
                 ],
               ),
@@ -302,7 +281,14 @@ class _AddProductViewState extends ConsumerState<AddProductView> {
               _SectionCard(
                 title: 'Imágenes',
                 icon: Icons.photo_library_outlined,
-                children: [ImagePickerWidget(images: state.product.images, onAddImage: notifier.addImage, onRemoveImage: notifier.removeImage, maxImages: 5)],
+                children: [
+                  ImagePickerWidget(
+                    images: state.product.images,
+                    onAddImageFromSource: notifier.addImageFromSource,
+                    onRemoveImage: notifier.removeImage,
+                    maxImages: 5,
+                  ),
+                ],
               ),
 
               const Gap(32),

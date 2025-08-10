@@ -60,15 +60,10 @@ class AddProductNotifier extends Notifier<AddProductState> {
     state = state.copyWith(product: updatedProduct, isValid: _validateProduct(updatedProduct));
   }
 
-  void updatePaymentMethod(PaymentMethod paymethod) {
-    final updatedProduct = state.product.copyWith(paymethod: paymethod);
-    state = state.copyWith(product: updatedProduct, isValid: _validateProduct(updatedProduct));
-  }
-
-  Future<void> addImage() async {
+  Future<void> addImageFromSource(ImageSource source) async {
     try {
       final ImagePicker picker = ImagePicker();
-      final XFile? image = await picker.pickImage(source: ImageSource.gallery, maxWidth: 1024, maxHeight: 1024, imageQuality: 85);
+      final XFile? image = await picker.pickImage(source: source, maxWidth: 1024, maxHeight: 1024, imageQuality: 85);
 
       if (image != null) {
         final List<File> currentImages = List.from(state.product.images);
@@ -77,12 +72,17 @@ class AddProductNotifier extends Notifier<AddProductState> {
         final updatedProduct = state.product.copyWith(images: currentImages);
         state = state.copyWith(product: updatedProduct, isValid: _validateProduct(updatedProduct));
 
-        AppLogger.info('Imagen agregada: ${image.path}');
+        AppLogger.info('Imagen agregada desde ${source == ImageSource.camera ? 'cámara' : 'galería'}: ${image.path}');
       }
     } catch (error) {
       AppLogger.error('Error al agregar imagen: $error');
       state = state.copyWith(error: 'Error al agregar imagen');
     }
+  }
+
+  // Función legacy para mantener compatibilidad (usa galería por defecto)
+  Future<void> addImage() async {
+    await addImageFromSource(ImageSource.gallery);
   }
 
   void removeImage(int index) {
