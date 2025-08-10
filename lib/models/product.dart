@@ -1,17 +1,17 @@
 import 'dart:io';
 
-enum ProductStatus { IN_STOCK, ASSIGNED, SOLD, RETURNED }
+enum ProductStatus { inStock, assigned, sold, returned }
 
 extension ProductStatusExtension on ProductStatus {
   String get displayName {
     switch (this) {
-      case ProductStatus.IN_STOCK:
+      case ProductStatus.inStock:
         return 'En Stock';
-      case ProductStatus.ASSIGNED:
+      case ProductStatus.assigned:
         return 'Asignado';
-      case ProductStatus.SOLD:
+      case ProductStatus.sold:
         return 'Vendido';
-      case ProductStatus.RETURNED:
+      case ProductStatus.returned:
         return 'Devuelto';
     }
   }
@@ -69,7 +69,7 @@ class Product {
   }
 
   factory Product.empty() {
-    return Product(name: '', color: '', purchasePrice: 0.0, salePrice: 0.0, status: ProductStatus.IN_STOCK, images: []);
+    return Product(name: '', color: '', purchasePrice: 0.0, salePrice: 0.0, status: ProductStatus.inStock, images: []);
   }
 
   Map<String, dynamic> toJson() {

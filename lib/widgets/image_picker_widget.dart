@@ -33,7 +33,7 @@ class ImagePickerWidget extends StatelessWidget {
                       Container(
                         width: 40,
                         height: 4,
-                        decoration: BoxDecoration(color: AppColors.kCoolGray.withOpacity(0.3), borderRadius: BorderRadius.circular(2)),
+                        decoration: BoxDecoration(color: AppColors.kCoolGray.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(2)),
                       ),
                       const SizedBox(height: 20),
 
@@ -95,9 +95,9 @@ class ImagePickerWidget extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.kCreamColor.withOpacity(0.3),
+            color: AppColors.kCreamColor.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.kCoolGray.withOpacity(0.3), width: 1),
+            border: Border.all(color: AppColors.kCoolGray.withValues(alpha: 0.3), width: 1),
           ),
           child: Column(
             children: [
@@ -129,7 +129,7 @@ class ImagePickerWidget extends StatelessWidget {
                     height: 100,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: AppColors.kWarmTan.withOpacity(0.1),
+                      color: AppColors.kWarmTan.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: AppColors.kWarmTan, width: 2, style: BorderStyle.solid),
                     ),
@@ -183,9 +183,9 @@ class _ImageSourceOption extends StatelessWidget {
         width: 120,
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
         decoration: BoxDecoration(
-          color: AppColors.kWarmTan.withOpacity(0.1),
+          color: AppColors.kWarmTan.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.kWarmTan.withOpacity(0.3), width: 1),
+          border: Border.all(color: AppColors.kWarmTan.withValues(alpha: 0.3), width: 1),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -218,7 +218,7 @@ class _ImageTile extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 4, offset: const Offset(0, 2))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 2))],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
@@ -231,7 +231,7 @@ class _ImageTile extends StatelessWidget {
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
                 return Container(
-                  color: AppColors.kCoolGray.withOpacity(0.3),
+                  color: AppColors.kCoolGray.withValues(alpha: 0.3),
                   child: const Icon(Icons.broken_image, color: AppColors.kCoolGray),
                 );
               },

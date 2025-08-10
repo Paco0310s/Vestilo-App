@@ -61,18 +61,18 @@ class AppFormField extends StatelessWidget {
           inputFormatters: inputFormatters,
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: TextStyle(color: AppColors.kCoolGray.withOpacity(0.6), fontSize: 14),
+            hintStyle: TextStyle(color: AppColors.kCoolGray.withValues(alpha: 0.6), fontSize: 14),
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: enabled ? AppColors.kCreamColor.withOpacity(0.3) : AppColors.kCoolGray.withOpacity(0.1),
+            fillColor: enabled ? AppColors.kCreamColor.withValues(alpha: 0.3) : AppColors.kCoolGray.withValues(alpha: 0.1),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.kCoolGray.withOpacity(0.3), width: 1),
+              borderSide: BorderSide(color: AppColors.kCoolGray.withValues(alpha: 0.3), width: 1),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.kCoolGray.withOpacity(0.3), width: 1),
+              borderSide: BorderSide(color: AppColors.kCoolGray.withValues(alpha: 0.3), width: 1),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
@@ -139,14 +139,14 @@ class AppDropdownField<T> extends StatelessWidget {
           onChanged: enabled ? onChanged : null,
           decoration: InputDecoration(
             filled: true,
-            fillColor: enabled ? AppColors.kCreamColor.withOpacity(0.3) : AppColors.kCoolGray.withOpacity(0.1),
+            fillColor: enabled ? AppColors.kCreamColor.withValues(alpha: 0.3) : AppColors.kCoolGray.withValues(alpha: 0.1),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.kCoolGray.withOpacity(0.3), width: 1),
+              borderSide: BorderSide(color: AppColors.kCoolGray.withValues(alpha: 0.3), width: 1),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.kCoolGray.withOpacity(0.3), width: 1),
+              borderSide: BorderSide(color: AppColors.kCoolGray.withValues(alpha: 0.3), width: 1),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
