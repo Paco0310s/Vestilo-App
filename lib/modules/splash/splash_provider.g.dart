@@ -55,7 +55,7 @@ final class SplashProvider
   }
 }
 
-String _$splashHash() => r'3bbf2d8f747f9cffc897a6a4ac84c2e5105e56c2';
+String _$splashHash() => r'9580c433d840195ef97a96c8c3b3697a7320967d';
 
 final class SplashFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<void>, BuildContext> {

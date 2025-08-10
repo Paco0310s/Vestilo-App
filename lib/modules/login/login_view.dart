@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:vestilo_app/config/app_assets.dart';
 import 'package:vestilo_app/functions/validations.dart';
+import 'package:vestilo_app/modules/login/login_provider.dart';
+import 'package:vestilo_app/utils/snackbar_util.dart';
 import 'package:vestilo_app/widgets/app_button.dart';
 import 'package:vestilo_app/widgets/app_password_field.dart';
 import 'package:vestilo_app/widgets/app_text_field.dart';
@@ -16,9 +18,8 @@ class LoginView extends ConsumerStatefulWidget {
 
 class _LoginViewState extends ConsumerState<LoginView> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController phoneController = TextEditingController();
+  TextEditingController emailOrPhoneController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   key: formKey,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   child: AbsorbPointer(
-                    absorbing: isLoading,
+                    absorbing: ref.watch(loginLoadingProvider),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -45,7 +46,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                         Image.asset(AppAssets.logoTransparent, width: MediaQuery.of(context).size.width, height: 200, fit: BoxFit.cover),
                         const Gap(30),
                         AppTextField(
-                          controller: phoneController,
+                          controller: emailOrPhoneController,
                           text: 'Número de teléfono',
                           hintText: 'Ingresa tu número de teléfono',
                           keyboardType: TextInputType.phone,
@@ -62,7 +63,17 @@ class _LoginViewState extends ConsumerState<LoginView> {
                           validator: (value) => Validations.validatePassword(value),
                         ),
                         const Gap(40),
-                        AppButton(text: 'Iniciar sesión', isLoading: isLoading, onPressed: () {}),
+                        AppButton(
+                          text: 'Iniciar sesión',
+                          isLoading: ref.watch(loginLoadingProvider),
+                          onPressed: () {
+                            if (formKey.currentState?.validate() ?? false) {
+                              ref.read(loginProvider(context, emailOrPhoneController.text, passwordController.text));
+                            } else {
+                              SnackbarUtil.showError(context, 'Por favor, completa todos los campos');
+                            }
+                          },
+                        ),
                         const Gap(20),
                       ],
                     ),
