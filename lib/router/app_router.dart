@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vestilo_app/modules/choose_role/choose_role_view.dart';
 import 'package:vestilo_app/modules/home/home_view.dart';
 import 'package:vestilo_app/modules/offline/offline_view.dart';
-import 'package:vestilo_app/modules/product_register/product_register_view.dart';
+import 'package:vestilo_app/modules/add_product/add_product_view.dart';
 import 'package:vestilo_app/modules/products_list/products_list_view.dart';
 import 'package:vestilo_app/modules/splash/splash_view.dart';
 import 'package:vestilo_app/router/routes.dart';
@@ -20,7 +20,7 @@ class AppRouter {
         GoRoute(path: Routes.home, name: 'home', builder: (context, state) => const HomeView()),
         GoRoute(path: Routes.chooseRole, name: 'choose-role', builder: (context, state) => const ChooseRoleView()),
         GoRoute(path: Routes.productsList, name: 'products-list', builder: (context, state) => const ProductsListView()),
-        GoRoute(path: Routes.productRegister, name: 'product-register', builder: (context, state) => const ProductRegisterView()),
+        GoRoute(path: Routes.productRegister, name: 'product-register', builder: (context, state) => const AddProductView()),
       ],
       redirect: (context, state) {
         // La lógica de redirección la manejaremos en las vistas individuales
@@ -38,7 +38,7 @@ class AppRouter {
       Routes.offline: (context) => const OfflineView(),
       Routes.chooseRole: (context) => const ChooseRoleView(),
       Routes.productsList: (context) => const ProductsListView(),
-      Routes.productRegister: (context) => const ProductRegisterView(),
+      Routes.productRegister: (context) => const AddProductView(),
     };
   }
 }

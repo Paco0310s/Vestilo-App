@@ -56,10 +56,12 @@ class AdministrationView extends StatelessWidget {
             crossAxisSpacing: 10,
             mainAxisSpacing: 10,
             children: [
-              _ItemView('Productos', Icons.production_quantity_limits),
-              _ItemView('Ventas', Icons.sell),
-              _ItemView('Usuarios', Icons.people),
-              _ItemView('Archivos', Icons.attach_file),
+              _ItemView('Productos', Icons.production_quantity_limits, () {
+                NavigationService.navigateTo(context, Routes.productsList);
+              }),
+              _ItemView('Ventas', Icons.sell, () {}),
+              _ItemView('Usuarios', Icons.people, () {}),
+              _ItemView('Archivos', Icons.attach_file, () {}),
             ],
           ),
         ],
@@ -69,19 +71,18 @@ class AdministrationView extends StatelessWidget {
 }
 
 class _ItemView extends StatelessWidget {
-  const _ItemView(this.title, this.icon);
+  const _ItemView(this.title, this.icon, this.onTap);
 
   final String title;
   final IconData icon;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
-        onTap: () {
-          NavigationService.navigateTo(context, Routes.productsList);
-        },
+        onTap: onTap,
         child: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon), Gap(15), AppText(title)]),
         ),
