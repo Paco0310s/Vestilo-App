@@ -55,7 +55,7 @@ final class LoginProvider
   }
 }
 
-String _$loginHash() => r'90d865c36a8846498d2b2d74ed875af8e1b10502';
+String _$loginHash() => r'2d9ce3693e68cd34910e8dbd32001f4b0048f8dd';
 
 final class LoginFamily extends $Family
     with
@@ -113,7 +113,7 @@ final class LoginLoadingProvider extends $NotifierProvider<LoginLoading, bool> {
   }
 }
 
-String _$loginLoadingHash() => r'd64e7343a3e3c01dfbf7a121f18440d7e46a1e97';
+String _$loginLoadingHash() => r'2c1d6e22332ae8b6034fd010de8b23ad099f53dd';
 
 abstract class _$LoginLoading extends $Notifier<bool> {
   bool build();

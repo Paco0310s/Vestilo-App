@@ -24,6 +24,15 @@ class StorageService {
     return prefs.getString(key);
   }
 
+  // int methods
+  static Future<bool> setInt(String key, int value) async {
+    return await prefs.setInt(key, value);
+  }
+
+  static int? getInt(String key) {
+    return prefs.getInt(key);
+  }
+
   // JSON methods
   static Future<bool> setJson(String key, Map<String, dynamic> value) async {
     return await setString(key, jsonEncode(value));

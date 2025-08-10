@@ -7,7 +7,7 @@ import 'package:vestilo_app/services/storage_service.dart';
 
 class AuthService {
   static Future<bool> isSignedIn() async {
-    final String? userId = StorageService.getString(AppConfig.userIdKey);
+    final int? userId = StorageService.getInt(AppConfig.userIdKey);
     final String? userToken = StorageService.getString(AppConfig.tokenKey);
     return userId != null && userToken != null;
   }

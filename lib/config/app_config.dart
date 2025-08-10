@@ -11,5 +11,10 @@ class AppConfig {
 
   // Storage keys
   static const String tokenKey = 'token';
+  static const String userNameKey = 'userName';
+  static const String emailKey = 'email';
+  static const String phoneKey = 'phone';
   static const String userIdKey = 'userId';
+  static const String rolesKey = 'roles';
+  static const String currentRoleKey = 'currentRole';
 }

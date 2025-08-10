@@ -1,13 +1,75 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vestilo_app/config/app_assets.dart';
+import 'package:vestilo_app/config/app_config.dart';
+import 'package:vestilo_app/models/roles.dart';
+import 'package:vestilo_app/services/storage_service.dart';
+import 'package:vestilo_app/widgets/app_text.dart';
 
-class HomeView extends StatelessWidget {
+class HomeView extends ConsumerWidget {
   const HomeView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final String? role = StorageService.getString(AppConfig.currentRoleKey);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Home')),
-      body: const Center(child: Text('Welcome to the Home Page!')),
+      appBar: AppBar(title: const Text('Inicio')),
+      body: Builder(
+        builder: (context) {
+          final UserRole userRole = getUserRole(role);
+
+          switch (userRole) {
+            case UserRole.admin:
+              return AdministrationView();
+            case UserRole.seller:
+              return SellerView();
+            case UserRole.client:
+              return ClientView();
+            default:
+              return const Center(child: Text('Rol no reconocido'));
+          }
+        },
+      ),
+    );
+  }
+}
+
+class AdministrationView extends StatelessWidget {
+  const AdministrationView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(child: Text('Vista de Administración'));
+  }
+}
+
+class SellerView extends StatelessWidget {
+  const SellerView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(child: Text('Vista de Vendedor'));
+  }
+}
+
+class ClientView extends StatelessWidget {
+  const ClientView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final String? name = StorageService.getString(AppConfig.userNameKey);
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Image.asset(AppAssets.logoTransparent, width: MediaQuery.of(context).size.width, height: 200, fit: BoxFit.cover),
+          AppText('Hola, ¡$name!', fontWeight: FontWeight.bold, fontSize: 22),
+          const SizedBox(height: 10),
+          AppText('Bienvenido a la aplicación de cliente.', fontWeight: FontWeight.normal, fontSize: 16),
+          const SizedBox(height: 40),
+          AppText('Próximamente', fontWeight: FontWeight.normal, fontSize: 40),
+        ],
+      ),
     );
   }
 }

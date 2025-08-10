@@ -5,4 +5,5 @@ class Routes {
   static final String login = '/login';
   static final String home = '/home';
   static final String offline = '/offline';
+  static final String chooseRole = '/choose-role';
 }

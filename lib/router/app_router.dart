@@ -1,18 +1,22 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vestilo_app/modules/choose_role/choose_role_view.dart';
 import 'package:vestilo_app/modules/home/home_view.dart';
 import 'package:vestilo_app/modules/offline/offline_view.dart';
 import 'package:vestilo_app/modules/splash/splash_view.dart';
+import 'package:vestilo_app/router/routes.dart';
 import '../modules/login/login_view.dart';
 
 class AppRouter {
   static GoRouter createRouter() {
     return GoRouter(
-      initialLocation: '/',
+      initialLocation: Routes.splash,
       routes: [
-        GoRoute(path: '/', name: 'splash', builder: (context, state) => const SplashView()),
-        GoRoute(path: '/offline', name: 'offline', builder: (context, state) => const OfflineView()),
-        GoRoute(path: '/login', name: 'login', builder: (context, state) => const LoginView()),
-        GoRoute(path: '/home', name: 'home', builder: (context, state) => const HomeView()),
+        GoRoute(path: Routes.splash, name: 'splash', builder: (context, state) => const SplashView()),
+        GoRoute(path: Routes.offline, name: 'offline', builder: (context, state) => const OfflineView()),
+        GoRoute(path: Routes.login, name: 'login', builder: (context, state) => const LoginView()),
+        GoRoute(path: Routes.home, name: 'home', builder: (context, state) => const HomeView()),
+        GoRoute(path: Routes.chooseRole, name: 'choose-role', builder: (context, state) => const ChooseRoleView()),
       ],
       redirect: (context, state) {
         // La lógica de redirección la manejaremos en las vistas individuales
@@ -20,5 +24,15 @@ class AppRouter {
         return null;
       },
     );
+  }
+
+  Map<String, Widget Function(BuildContext)> appRoutes() {
+    return {
+      Routes.splash: (context) => const SplashView(),
+      Routes.login: (context) => const LoginView(),
+      Routes.home: (context) => const HomeView(),
+      Routes.offline: (context) => const OfflineView(),
+      Routes.chooseRole: (context) => const ChooseRoleView(),
+    };
   }
 }

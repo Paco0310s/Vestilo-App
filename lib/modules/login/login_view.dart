@@ -23,6 +23,8 @@ class _LoginViewState extends ConsumerState<LoginView> {
 
   @override
   Widget build(BuildContext context) {
+    final isLoading = ref.watch(loginLoadingProvider);
+
     return Scaffold(
       body: SafeArea(
         child: CustomScrollView(
@@ -38,7 +40,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   key: formKey,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   child: AbsorbPointer(
-                    absorbing: ref.watch(loginLoadingProvider),
+                    absorbing: isLoading,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -65,7 +67,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                         const Gap(40),
                         AppButton(
                           text: 'Iniciar sesión',
-                          isLoading: ref.watch(loginLoadingProvider),
+                          isLoading: isLoading,
                           onPressed: () {
                             if (formKey.currentState?.validate() ?? false) {
                               ref.read(loginProvider(context, emailOrPhoneController.text, passwordController.text));
