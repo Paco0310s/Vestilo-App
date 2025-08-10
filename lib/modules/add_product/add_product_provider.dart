@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:vestilo_app/models/product.dart';
+import 'package:vestilo_app/services/image_compression_service.dart';
+import 'package:vestilo_app/services/product_service.dart';
 import 'package:vestilo_app/utils/app_logger.dart';
 
 // Estado para el formulario de agregar producto
@@ -62,20 +64,34 @@ class AddProductNotifier extends Notifier<AddProductState> {
 
   Future<void> addImageFromSource(ImageSource source) async {
     try {
+      AppLogger.info('📸 Seleccionando imagen desde: ${source.name}');
+
       final ImagePicker picker = ImagePicker();
-      final XFile? image = await picker.pickImage(source: source, maxWidth: 1024, maxHeight: 1024, imageQuality: 85);
+      final XFile? image = await picker.pickImage(source: source, maxWidth: 1920, maxHeight: 1920, imageQuality: 85);
 
       if (image != null) {
-        final List<File> currentImages = List.from(state.product.images);
-        currentImages.add(File(image.path));
+        AppLogger.info('✅ Imagen seleccionada: ${image.path}');
 
-        final updatedProduct = state.product.copyWith(images: currentImages);
-        state = state.copyWith(product: updatedProduct, isValid: _validateProduct(updatedProduct));
+        // Comprimir la imagen antes de agregarla
+        final File imageFile = File(image.path);
+        final File? compressedImage = await ImageCompressionService.compressImage(imageFile);
 
-        AppLogger.info('Imagen agregada desde ${source == ImageSource.camera ? 'cámara' : 'galería'}: ${image.path}');
+        if (compressedImage != null) {
+          // Agregar la imagen comprimida al estado
+          final List<File> currentImages = List.from(state.product.images);
+          currentImages.add(compressedImage);
+
+          final updatedProduct = state.product.copyWith(images: currentImages);
+          state = state.copyWith(product: updatedProduct, isValid: _validateProduct(updatedProduct));
+
+          AppLogger.info('✅ Imagen comprimida y agregada. Total: ${currentImages.length}');
+        } else {
+          AppLogger.error('💥 Error al comprimir la imagen');
+          state = state.copyWith(error: 'Error al comprimir la imagen');
+        }
       }
     } catch (error) {
-      AppLogger.error('Error al agregar imagen: $error');
+      AppLogger.error('💥 Error al agregar imagen: $error');
       state = state.copyWith(error: 'Error al agregar imagen');
     }
   }
@@ -104,16 +120,25 @@ class AddProductNotifier extends Notifier<AddProductState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // TODO: Implementar guardado real del producto
-      await Future.delayed(const Duration(seconds: 2)); // Simular API call
+      AppLogger.info('💾 Guardando producto: ${state.product.name}');
 
-      AppLogger.info('Producto guardado exitosamente: ${state.product.name}');
+      final result = await ProductService.createProduct(state.product);
 
-      // Reset form
-      state = AddProductState(product: Product.empty());
+      result.when(
+        (failure) {
+          AppLogger.error('💥 Error al guardar producto: ${failure.message}');
+          state = state.copyWith(isLoading: false, error: 'Error al guardar el producto: ${failure.message}');
+        },
+        (product) {
+          AppLogger.info('✅ Producto guardado exitosamente: ${product.name}');
+
+          // Reset form después de guardar exitosamente
+          state = AddProductState(product: Product.empty());
+        },
+      );
     } catch (error) {
-      AppLogger.error('Error al guardar producto: $error');
-      state = state.copyWith(isLoading: false, error: 'Error al guardar el producto');
+      AppLogger.error('💥 Error inesperado al guardar producto: $error');
+      state = state.copyWith(isLoading: false, error: 'Error inesperado al guardar el producto');
     }
   }
 
