@@ -17,7 +17,16 @@ extension ProductStatusExtension on ProductStatus {
   }
 
   String get value {
-    return name;
+    switch (this) {
+      case ProductStatus.inStock:
+        return 'in_stock';
+      case ProductStatus.assigned:
+        return 'assigned';
+      case ProductStatus.sold:
+        return 'sold';
+      case ProductStatus.returned:
+        return 'returned';
+    }
   }
 }
 

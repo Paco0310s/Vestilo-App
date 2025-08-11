@@ -1,5 +1,5 @@
 class AppConfig {
-  static const String baseUrl = 'http://localhost:3200/api';
+  static const String baseUrl = 'http://192.168.1.95:3200/api';
   static const String loginEndpoint = '/auth/login';
   static const String registerEndpoint = '/auth/register';
   static const String profileEndpoint = '/auth/profile';
