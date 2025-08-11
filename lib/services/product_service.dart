@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:vestilo_app/models/either.dart';
+import 'package:dio/dio.dart';
 import 'package:vestilo_app/models/http_failure.dart';
 import 'package:vestilo_app/models/product.dart';
 import 'package:vestilo_app/services/dio_service.dart';
@@ -13,24 +14,55 @@ class ProductService {
   static Future<Either<HttpFailure, Product>> createProduct(Product product) async {
     try {
       AppLogger.info('📦 Creando producto: ${product.name}');
-
-      // Primero comprimir y subir las imágenes
-      List<String> imageUrls = [];
+      // Si hay imágenes usamos endpoint multipart
       if (product.images.isNotEmpty) {
-        final Either<HttpFailure, List<String>> imagesResult = await _uploadProductImages(product.images);
+        AppLogger.info('🖼️ Subiendo ${product.images.length} imágenes en multipart');
 
-        final result = imagesResult.when((failure) => failure, (urls) {
-          imageUrls = urls;
-          return null;
+        // Comprimir imágenes antes de enviar
+        final compressed = await ImageCompressionService.compressImages(product.images);
+        final files = await Future.wait(
+          compressed.map((file) async {
+            final fileName = file.path.split(Platform.pathSeparator).last;
+            return await MultipartFile.fromFile(file.path, filename: fileName);
+          }),
+        );
+
+        final formData = FormData.fromMap({
+          'name': product.name,
+          'description': product.description,
+          'color': product.color,
+          'size': product.size,
+          'purchase_price': product.purchasePrice,
+          'sale_price': product.salePrice,
+          'status': product.status.value,
+          'images': files,
         });
 
-        if (result != null) {
-          return Either.failure(result);
-        }
+        final Either<HttpFailure, Map<String, dynamic>> response = await DioService.postFormData('$_baseEndpoint/with-images', formData, (json) => json);
+
+        return response.when((failure) => Either.failure(failure), (data) {
+          try {
+            final Product createdProduct = Product(
+              id: data['id'] as int?,
+              name: data['name'] as String,
+              description: data['description'] as String?,
+              color: data['color'] as String,
+              size: data['size'] as String?,
+              purchasePrice: (data['purchase_price'] as num).toDouble(),
+              salePrice: (data['sale_price'] as num).toDouble(),
+              status: ProductStatus.values.firstWhere((status) => status.value == data['status'], orElse: () => ProductStatus.inStock),
+              images: [],
+            );
+            return Either.success(createdProduct);
+          } catch (parseError) {
+            AppLogger.error('💥 Error al parsear respuesta multipart: $parseError');
+            return Either.failure(HttpFailure(message: 'Error al procesar la respuesta del servidor', statusCode: 500));
+          }
+        });
       }
 
-      // Crear el producto en el backend
-      final Map<String, dynamic> productData = {
+      // Sin imágenes -> JSON normal
+      final productData = {
         'name': product.name,
         'description': product.description,
         'color': product.color,
@@ -38,10 +70,8 @@ class ProductService {
         'purchase_price': product.purchasePrice,
         'sale_price': product.salePrice,
         'status': product.status.value,
-        'images': imageUrls,
       };
-
-      final Either<HttpFailure, Map<String, dynamic>> response = await DioService.post(_baseEndpoint, productData, (json) => json);
+      final response = await DioService.post(_baseEndpoint, productData, (json) => json);
 
       return response.when((failure) => Either.failure(failure), (data) {
         try {
@@ -70,38 +100,7 @@ class ProductService {
     }
   }
 
-  /// Subir imágenes del producto usando API simple (sin FormData por ahora)
-  static Future<Either<HttpFailure, List<String>>> _uploadProductImages(List<File> images) async {
-    try {
-      AppLogger.info('📸 Preparando ${images.length} imágenes para subir...');
-
-      // Comprimir imágenes primero
-      final List<File> compressedImages = await ImageCompressionService.compressImages(images);
-
-      if (compressedImages.isEmpty) {
-        return Either.failure(HttpFailure(message: 'No se pudieron comprimir las imágenes', statusCode: 400));
-      }
-
-      // Por ahora, simular la subida y devolver URLs ficticias
-      // TODO: Implementar subida real cuando el endpoint esté listo
-      final List<String> mockImageUrls = compressedImages.asMap().entries.map((entry) {
-        final int index = entry.key;
-        return '/images/products/product_${DateTime.now().millisecondsSinceEpoch}_$index.jpg';
-      }).toList();
-
-      AppLogger.info('✅ ${mockImageUrls.length} imágenes "subidas" (simulado)');
-      AppLogger.info('🔗 URLs: ${mockImageUrls.join(', ')}');
-
-      // Limpiar archivos temporales
-      await ImageCompressionService.cleanupTempFiles();
-
-      return Either.success(mockImageUrls);
-    } catch (error) {
-      AppLogger.error('💥 Error al procesar imágenes: $error');
-
-      return Either.failure(HttpFailure(message: 'Error inesperado al procesar imágenes', statusCode: 500));
-    }
-  }
+  // Eliminado método mock de subida de imágenes (ahora se maneja en createProduct)
 
   /// Obtener lista de productos
   static Future<Either<HttpFailure, List<Product>>> getProducts({int page = 1, int limit = 20, String? search, ProductStatus? status}) async {

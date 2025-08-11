@@ -113,6 +113,32 @@ class DioService {
     }
   }
 
+  // Envío multipart/form-data
+  static Future<Either<HttpFailure, T>> postFormData<T>(String url, FormData formData, T Function(Map<String, dynamic>) fromJson) async {
+    try {
+      AppLogger.info('POST (multipart) Request: $url');
+
+      final response = await _dio.post(
+        url,
+        data: formData,
+        options: Options(headers: {'Content-Type': 'multipart/form-data'}),
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final responseData = response.data as Map<String, dynamic>;
+        final result = fromJson(responseData);
+        return Either.success(result);
+      } else {
+        return Either.failure(HttpFailure.serverError(response.statusCode ?? 0, 'Error en la respuesta del servidor'));
+      }
+    } on DioException catch (error) {
+      return _handleError<T>(error);
+    } catch (error) {
+      AppLogger.error('Unexpected error in POST multipart: $error');
+      return Either.failure(HttpFailure.unexpectedError(error.toString()));
+    }
+  }
+
   static Future<Either<HttpFailure, T>> put<T>(String url, Map<String, dynamic> data, T Function(Map<String, dynamic>) fromJson) async {
     try {
       AppLogger.info('PUT Request: $url');
