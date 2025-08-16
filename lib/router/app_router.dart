@@ -8,6 +8,8 @@ import 'package:vestilo_app/modules/products_list/products_list_view.dart';
 import 'package:vestilo_app/modules/splash/splash_view.dart';
 import 'package:vestilo_app/router/routes.dart';
 import '../modules/login/login_view.dart';
+import 'package:vestilo_app/modules/sales/create_sale/create_sale_view.dart';
+import 'package:vestilo_app/modules/sales/summary/sale_summary_view.dart';
 
 class AppRouter {
   static GoRouter createRouter() {
@@ -21,6 +23,8 @@ class AppRouter {
         GoRoute(path: Routes.chooseRole, name: 'choose-role', builder: (context, state) => const ChooseRoleView()),
         GoRoute(path: Routes.productsList, name: 'products-list', builder: (context, state) => const ProductsListView()),
         GoRoute(path: Routes.productRegister, name: 'product-register', builder: (context, state) => const AddProductView()),
+        GoRoute(path: Routes.saleCreate, name: 'sale-create', builder: (context, state) => const CreateSaleView()),
+        GoRoute(path: Routes.saleSummary, name: 'sale-summary', builder: (context, state) => const SaleSummaryView()),
       ],
       redirect: (context, state) {
         // La lógica de redirección la manejaremos en las vistas individuales
@@ -39,6 +43,8 @@ class AppRouter {
       Routes.chooseRole: (context) => const ChooseRoleView(),
       Routes.productsList: (context) => const ProductsListView(),
       Routes.productRegister: (context) => const AddProductView(),
+      Routes.saleCreate: (context) => const CreateSaleView(),
+      Routes.saleSummary: (context) => const SaleSummaryView(),
     };
   }
 }

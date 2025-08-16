@@ -91,6 +91,38 @@ class DioService {
     }
   }
 
+  // Método para endpoints que devuelven arrays directos
+  static Future<Either<HttpFailure, T>> getArray<T>(String url, T Function(List<dynamic>) fromJson) async {
+    try {
+      AppLogger.info('GET Array Request: $url');
+
+      final response = await _dio.get(url);
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = response.data;
+        if (data is List) {
+          final result = fromJson(data);
+          return Either.success(result);
+        } else if (data is Map<String, dynamic>) {
+          // Si viene envuelto en un objeto, extraer la lista
+          final listData = data['data'] ?? data['products'] ?? data;
+          if (listData is List) {
+            final result = fromJson(listData);
+            return Either.success(result);
+          }
+        }
+        return Either.failure(HttpFailure.serverError(200, 'Formato de respuesta inesperado'));
+      } else {
+        return Either.failure(HttpFailure.serverError(response.statusCode ?? 0, 'Error en la respuesta del servidor'));
+      }
+    } on DioException catch (error) {
+      return _handleError<T>(error);
+    } catch (error) {
+      AppLogger.error('Unexpected error in GET Array: $error');
+      return Either.failure(HttpFailure.unexpectedError(error.toString()));
+    }
+  }
+
   static Future<Either<HttpFailure, T>> post<T>(String url, Map<String, dynamic> data, T Function(Map<String, dynamic>) fromJson) async {
     try {
       AppLogger.info('POST Request: $url');

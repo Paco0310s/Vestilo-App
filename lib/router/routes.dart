@@ -8,4 +8,6 @@ class Routes {
   static final String chooseRole = '/choose-role';
   static final String productsList = '/products-list';
   static final String productRegister = '/product-register';
+  static final String saleCreate = '/sale-create';
+  static final String saleSummary = '/sale-summary';
 }

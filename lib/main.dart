@@ -48,7 +48,6 @@ class _VestiloAppState extends ConsumerState<VestiloApp> with WidgetsBindingObse
   // ignore: unnecessary_overrides
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
-    // debugPrint(state.toString());
   }
 
   @override

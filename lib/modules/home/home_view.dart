@@ -7,6 +7,7 @@ import 'package:vestilo_app/models/roles.dart';
 import 'package:vestilo_app/router/routes.dart';
 import 'package:vestilo_app/services/navigation_service.dart';
 import 'package:vestilo_app/services/storage_service.dart';
+import 'package:vestilo_app/widgets/app_colors.dart';
 import 'package:vestilo_app/widgets/app_text.dart';
 
 class HomeView extends ConsumerWidget {
@@ -15,13 +16,15 @@ class HomeView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String? role = StorageService.getString(AppConfig.currentRoleKey);
+    final UserRole userRole = getUserRole(role);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Inicio')),
+      floatingActionButton: (userRole == UserRole.admin || userRole == UserRole.seller)
+          ? _NewSaleFab(onTap: () => NavigationService.navigateTo(context, Routes.saleCreate))
+          : null,
       body: Builder(
         builder: (context) {
-          final UserRole userRole = getUserRole(role);
-
           switch (userRole) {
             case UserRole.admin:
               return AdministrationView();
@@ -59,7 +62,9 @@ class AdministrationView extends StatelessWidget {
               _ItemView('Productos', Icons.production_quantity_limits, () {
                 NavigationService.navigateTo(context, Routes.productsList);
               }),
-              _ItemView('Ventas', Icons.sell, () {}),
+              _ItemView('Ventas', Icons.sell, () {
+                NavigationService.navigateTo(context, Routes.saleCreate);
+              }),
               _ItemView('Usuarios', Icons.people, () {}),
               _ItemView('Archivos', Icons.attach_file, () {}),
             ],
@@ -96,7 +101,12 @@ class SellerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('Vista de Vendedor'));
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: const [Icon(Icons.store_mall_directory, size: 64), Gap(16), Text('Gestiona tus ventas con el botón +')],
+      ),
+    );
   }
 }
 
@@ -117,6 +127,21 @@ class ClientView extends StatelessWidget {
           AppText('Próximamente', fontWeight: FontWeight.normal, fontSize: 40),
         ],
       ),
+    );
+  }
+}
+
+class _NewSaleFab extends StatelessWidget {
+  final VoidCallback onTap;
+  const _NewSaleFab({required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    return FloatingActionButton.extended(
+      onPressed: onTap,
+      icon: const Icon(Icons.point_of_sale),
+      label: const Text('Nueva Venta'),
+      backgroundColor: AppColors.kWarmTan,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     );
   }
 }

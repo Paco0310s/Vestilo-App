@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:vestilo_app/config/app_config.dart';
 
 enum ProductStatus { inStock, assigned, sold, returned }
 
@@ -39,7 +40,8 @@ class Product {
   final double purchasePrice;
   final double salePrice;
   final ProductStatus status;
-  final List<File> images;
+  final List<File> images; // Para imágenes locales (al crear)
+  final List<String> imageUrls; // Para URLs de imágenes del servidor
 
   Product({
     this.id,
@@ -50,7 +52,8 @@ class Product {
     required this.purchasePrice,
     required this.salePrice,
     required this.status,
-    required this.images,
+    this.images = const [],
+    this.imageUrls = const [],
   });
 
   Product copyWith({
@@ -63,6 +66,7 @@ class Product {
     double? salePrice,
     ProductStatus? status,
     List<File>? images,
+    List<String>? imageUrls,
   }) {
     return Product(
       id: id ?? this.id,
@@ -74,11 +78,22 @@ class Product {
       salePrice: salePrice ?? this.salePrice,
       status: status ?? this.status,
       images: images ?? this.images,
+      imageUrls: imageUrls ?? this.imageUrls,
     );
   }
 
   factory Product.empty() {
-    return Product(name: '', color: '', purchasePrice: 0.0, salePrice: 0.0, status: ProductStatus.inStock, images: []);
+    return Product(name: '', color: '', purchasePrice: 0.0, salePrice: 0.0, status: ProductStatus.inStock, images: [], imageUrls: []);
+  }
+
+  // Método para obtener la primera imagen disponible
+  String? get firstImageUrl {
+    if (imageUrls.isNotEmpty) {
+      // Extraer base URL sin /api para las imágenes estáticas
+      final baseUrl = AppConfig.baseUrl.replaceAll('/api', '');
+      return '$baseUrl${imageUrls.first}';
+    }
+    return null;
   }
 
   Map<String, dynamic> toJson() {
