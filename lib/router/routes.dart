@@ -10,4 +10,7 @@ class Routes {
   static final String productRegister = '/product-register';
   static final String saleCreate = '/sale-create';
   static final String saleSummary = '/sale-summary';
+  static final String mySales = '/my-sales';
+  static final String earnings = '/earnings';
+  static final String profile = '/profile';
 }

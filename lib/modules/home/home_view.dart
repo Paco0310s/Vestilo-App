@@ -65,8 +65,12 @@ class AdministrationView extends StatelessWidget {
               _ItemView('Ventas', Icons.sell, () {
                 NavigationService.navigateTo(context, Routes.saleCreate);
               }),
-              _ItemView('Usuarios', Icons.people, () {}),
-              _ItemView('Archivos', Icons.attach_file, () {}),
+              _ItemView('Mis Ventas', Icons.history, () {
+                NavigationService.navigateTo(context, Routes.mySales);
+              }),
+              _ItemView('Ganancias', Icons.bar_chart, () {
+                NavigationService.navigateTo(context, Routes.earnings);
+              }),
             ],
           ),
         ],
@@ -101,10 +105,34 @@ class SellerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return SingleChildScrollView(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: const [Icon(Icons.store_mall_directory, size: 64), Gap(16), Text('Gestiona tus ventas con el botón +')],
+        children: [
+          Image.asset(AppAssets.logoTransparent, width: MediaQuery.of(context).size.width, height: 200, fit: BoxFit.cover),
+          GridView.count(
+            crossAxisCount: 2,
+            childAspectRatio: 1.2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(15),
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            children: [
+              _ItemView('Mis Ventas', Icons.history, () {
+                NavigationService.navigateTo(context, Routes.mySales);
+              }),
+              _ItemView('Nueva Venta', Icons.add_shopping_cart, () {
+                NavigationService.navigateTo(context, Routes.saleCreate);
+              }),
+              _ItemView('Ganancias', Icons.bar_chart, () {
+                NavigationService.navigateTo(context, Routes.earnings);
+              }),
+              _ItemView('Perfil', Icons.person, () {
+                NavigationService.navigateTo(context, Routes.profile);
+              }),
+            ],
+          ),
+        ],
       ),
     );
   }

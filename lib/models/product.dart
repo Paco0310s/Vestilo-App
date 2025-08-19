@@ -89,9 +89,12 @@ class Product {
   // Método para obtener la primera imagen disponible
   String? get firstImageUrl {
     if (imageUrls.isNotEmpty) {
-      // Extraer base URL sin /api para las imágenes estáticas
-      final baseUrl = AppConfig.baseUrl.replaceAll('/api', '');
-      return '$baseUrl${imageUrls.first}';
+      String path = imageUrls.first;
+      // Remover diagonal inicial si existe para evitar duplicación
+      if (path.startsWith('/')) {
+        path = path.substring(1);
+      }
+      return '${AppConfig.baseServerUrl}/$path';
     }
     return null;
   }

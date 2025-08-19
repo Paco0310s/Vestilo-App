@@ -10,6 +10,9 @@ import 'package:vestilo_app/router/routes.dart';
 import '../modules/login/login_view.dart';
 import 'package:vestilo_app/modules/sales/create_sale/create_sale_view.dart';
 import 'package:vestilo_app/modules/sales/summary/sale_summary_view.dart';
+import 'package:vestilo_app/modules/sales/views/my_sales_view.dart';
+import 'package:vestilo_app/modules/earnings/views/earnings_view.dart';
+import 'package:vestilo_app/modules/profile/views/profile_view.dart';
 
 class AppRouter {
   static GoRouter createRouter() {
@@ -25,6 +28,9 @@ class AppRouter {
         GoRoute(path: Routes.productRegister, name: 'product-register', builder: (context, state) => const AddProductView()),
         GoRoute(path: Routes.saleCreate, name: 'sale-create', builder: (context, state) => const CreateSaleView()),
         GoRoute(path: Routes.saleSummary, name: 'sale-summary', builder: (context, state) => const SaleSummaryView()),
+        GoRoute(path: Routes.mySales, name: 'my-sales', builder: (context, state) => const MySalesView()),
+        GoRoute(path: Routes.earnings, name: 'earnings', builder: (context, state) => const EarningsView()),
+        GoRoute(path: Routes.profile, name: 'profile', builder: (context, state) => const ProfileView()),
       ],
       redirect: (context, state) {
         // La lógica de redirección la manejaremos en las vistas individuales
@@ -45,6 +51,9 @@ class AppRouter {
       Routes.productRegister: (context) => const AddProductView(),
       Routes.saleCreate: (context) => const CreateSaleView(),
       Routes.saleSummary: (context) => const SaleSummaryView(),
+      Routes.mySales: (context) => const MySalesView(),
+      Routes.earnings: (context) => const EarningsView(),
+      Routes.profile: (context) => const ProfileView(),
     };
   }
 }
