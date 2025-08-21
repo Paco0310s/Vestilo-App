@@ -1,8 +1,9 @@
 class AppConfig {
-  // static const String baseUrl = 'http://192.168.1.11:3200/api';
-  // static const String baseServerUrl = 'http://192.168.1.11:3200';
-  static const String baseUrl = 'http://localhost:3200/api';
-  static const String baseServerUrl = 'http://localhost:3200';
+  // static const String baseUrl = 'http://192.168.1.95:3200/api';
+  // static const String baseServerUrl = 'http://192.168.1.95:3200';
+
+  static const String baseUrl = 'https://api.vestilo.pacosotelo.com/api';
+  static const String baseServerUrl = 'https://api.vestilo.pacosotelo.com';
 
   static const String loginEndpoint = '/auth/login';
   static const String registerEndpoint = '/auth/register';

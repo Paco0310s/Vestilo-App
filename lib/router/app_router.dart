@@ -5,6 +5,7 @@ import 'package:vestilo_app/modules/home/home_view.dart';
 import 'package:vestilo_app/modules/offline/offline_view.dart';
 import 'package:vestilo_app/modules/add_product/add_product_view.dart';
 import 'package:vestilo_app/modules/products_list/products_list_view.dart';
+import 'package:vestilo_app/modules/seller_products/views/seller_products_view.dart';
 import 'package:vestilo_app/modules/splash/splash_view.dart';
 import 'package:vestilo_app/router/routes.dart';
 import '../modules/login/login_view.dart';
@@ -25,6 +26,7 @@ class AppRouter {
         GoRoute(path: Routes.home, name: 'home', builder: (context, state) => const HomeView()),
         GoRoute(path: Routes.chooseRole, name: 'choose-role', builder: (context, state) => const ChooseRoleView()),
         GoRoute(path: Routes.productsList, name: 'products-list', builder: (context, state) => const ProductsListView()),
+        GoRoute(path: Routes.sellerProducts, name: 'seller-products', builder: (context, state) => const SellerProductsView()),
         GoRoute(path: Routes.productRegister, name: 'product-register', builder: (context, state) => const AddProductView()),
         GoRoute(path: Routes.saleCreate, name: 'sale-create', builder: (context, state) => const CreateSaleView()),
         GoRoute(path: Routes.saleSummary, name: 'sale-summary', builder: (context, state) => const SaleSummaryView()),
@@ -48,6 +50,7 @@ class AppRouter {
       Routes.offline: (context) => const OfflineView(),
       Routes.chooseRole: (context) => const ChooseRoleView(),
       Routes.productsList: (context) => const ProductsListView(),
+      Routes.sellerProducts: (context) => const SellerProductsView(),
       Routes.productRegister: (context) => const AddProductView(),
       Routes.saleCreate: (context) => const CreateSaleView(),
       Routes.saleSummary: (context) => const SaleSummaryView(),

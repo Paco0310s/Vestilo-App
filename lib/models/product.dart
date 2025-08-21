@@ -86,6 +86,62 @@ class Product {
     return Product(name: '', color: '', purchasePrice: 0.0, salePrice: 0.0, status: ProductStatus.inStock, images: [], imageUrls: []);
   }
 
+  factory Product.fromJson(Map<String, dynamic> json) {
+    // Helper para parsear double de forma segura
+    double parseDouble(dynamic value) {
+      if (value is num) return value.toDouble();
+      if (value is String) return double.tryParse(value) ?? 0.0;
+      return 0.0;
+    }
+
+    // Helper para parsear el status
+    ProductStatus parseStatus(String? status) {
+      switch (status) {
+        case 'in_stock':
+          return ProductStatus.inStock;
+        case 'assigned':
+          return ProductStatus.assigned;
+        case 'sold':
+          return ProductStatus.sold;
+        case 'returned':
+          return ProductStatus.returned;
+        default:
+          return ProductStatus.inStock;
+      }
+    }
+
+    // Helper para extraer URLs de imágenes
+    List<String> parseImageUrls(dynamic images) {
+      if (images is List) {
+        return images
+            .map((img) {
+              if (img is Map<String, dynamic> && img['file'] != null) {
+                return img['file']['path'] as String? ?? '';
+              } else if (img is Map<String, dynamic> && img['path'] != null) {
+                return img['path'] as String;
+              }
+              return '';
+            })
+            .where((url) => url.isNotEmpty)
+            .toList();
+      }
+      return [];
+    }
+
+    return Product(
+      id: json['id'] is int ? json['id'] as int : int.tryParse(json['id'].toString()) ?? 0,
+      name: json['name'] as String? ?? '',
+      description: json['description'] as String?,
+      color: json['color'] as String? ?? '',
+      size: json['size'] as String?,
+      purchasePrice: parseDouble(json['purchase_price']),
+      salePrice: parseDouble(json['sale_price']),
+      status: parseStatus(json['status'] as String?),
+      images: const [], // No se usan en la respuesta del servidor
+      imageUrls: parseImageUrls(json['images']),
+    );
+  }
+
   // Método para obtener la primera imagen disponible
   String? get firstImageUrl {
     if (imageUrls.isNotEmpty) {

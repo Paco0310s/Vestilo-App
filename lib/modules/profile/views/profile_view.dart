@@ -42,6 +42,9 @@ class ProfileView extends ConsumerWidget {
             _buildSettingsCard(context),
             const SizedBox(height: 32),
 
+            // Botón de cambiar rol (si tiene múltiples roles)
+            _buildChangeRoleButton(context),
+
             // Botón de cerrar sesión
             _buildLogoutButton(context),
           ],
@@ -212,6 +215,14 @@ class ProfileView extends ConsumerWidget {
                 () => NavigationService.navigateTo(context, Routes.saleCreate),
               ),
             ],
+            if (userRole == UserRole.seller) ...[
+              _buildActionTile(
+                'Mis Productos',
+                'Ver productos asignados y comisiones',
+                Icons.inventory_2,
+                () => NavigationService.navigateTo(context, Routes.sellerProducts),
+              ),
+            ],
             if (userRole == UserRole.admin) ...[
               _buildActionTile(
                 'Gestionar Productos',
@@ -264,8 +275,43 @@ class ProfileView extends ConsumerWidget {
     );
   }
 
+  Widget _buildChangeRoleButton(BuildContext context) {
+    // Obtener todos los roles del usuario
+    final String? rolesString = StorageService.getString(AppConfig.rolesKey);
+    if (rolesString == null) return const SizedBox.shrink();
+
+    // Parsear los roles (asumiendo que están separados por comas)
+    final List<String> userRoles = rolesString.split(',').map((e) => e.trim()).toList();
+
+    // Solo mostrar el botón si tiene más de un rol
+    if (userRoles.length <= 1) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: SizedBox(
+        height: 50,
+        width: double.infinity,
+        child: ElevatedButton.icon(
+          onPressed: () => NavigationService.replaceUntil(context, Routes.chooseRole),
+          icon: Icon(Icons.swap_horiz, color: AppColors.kWarmTan),
+          label: Text(
+            'Cambiar Rol',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.kWarmTan),
+          ),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.white,
+            side: BorderSide(color: AppColors.kWarmTan, width: 2),
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildLogoutButton(BuildContext context) {
     return SizedBox(
+      height: 50,
       width: double.infinity,
       child: ElevatedButton.icon(
         onPressed: () => _showLogoutDialog(context),
@@ -351,6 +397,78 @@ class ProfileView extends ConsumerWidget {
       ),
     );
   }
+
+  // void _showChangeRoleDialog(BuildContext context, List<String> userRoles) {
+  //   final String? currentRole = StorageService.getString(AppConfig.currentRoleKey);
+
+  //   showDialog(
+  //     context: context,
+  //     builder: (context) => AlertDialog(
+  //       title: const Text('Cambiar Rol'),
+  //       content: Column(
+  //         mainAxisSize: MainAxisSize.min,
+  //         children: [
+  //           const Text('Selecciona el rol que deseas usar:'),
+  //           const SizedBox(height: 16),
+  //           ...userRoles.map((role) {
+  //             final UserRole userRole = getUserRole(role);
+  //             final bool isCurrentRole = role == currentRole;
+
+  //             return Container(
+  //               margin: const EdgeInsets.only(bottom: 8),
+  //               child: InkWell(
+  //                 onTap: isCurrentRole
+  //                     ? null
+  //                     : () {
+  //                         Navigator.of(context).pop();
+  //                         _changeRole(context, role);
+  //                       },
+  //                 child: Container(
+  //                   padding: const EdgeInsets.all(16),
+  //                   decoration: BoxDecoration(
+  //                     color: isCurrentRole ? _getRoleColor(userRole).withOpacity(0.2) : Colors.grey.withOpacity(0.1),
+  //                     borderRadius: BorderRadius.circular(12),
+  //                     border: Border.all(color: isCurrentRole ? _getRoleColor(userRole) : Colors.grey.withOpacity(0.3), width: isCurrentRole ? 2 : 1),
+  //                   ),
+  //                   child: Row(
+  //                     children: [
+  //                       Icon(isCurrentRole ? Icons.check_circle : Icons.radio_button_unchecked, color: isCurrentRole ? _getRoleColor(userRole) : Colors.grey),
+  //                       const SizedBox(width: 12),
+  //                       Expanded(
+  //                         child: Column(
+  //                           crossAxisAlignment: CrossAxisAlignment.start,
+  //                           children: [
+  //                             Text(
+  //                               _getRoleText(userRole),
+  //                               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: isCurrentRole ? _getRoleColor(userRole) : Colors.black87),
+  //                             ),
+  //                             if (isCurrentRole) Text('Rol actual', style: TextStyle(fontSize: 12, color: _getRoleColor(userRole))),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ),
+  //             );
+  //           }).toList(),
+  //         ],
+  //       ),
+  //       actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar'))],
+  //     ),
+  //   );
+  // }
+
+  // void _changeRole(BuildContext context, String newRole) {
+  //   // Guardar el nuevo rol
+  //   StorageService.setString(AppConfig.currentRoleKey, newRole);
+
+  //   // Mostrar mensaje de confirmación
+  //   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Rol cambiado a ${_getRoleText(getUserRole(newRole))}'), backgroundColor: Colors.green));
+
+  //   // Navegar a la vista de selección de rol para que se recargue la interfaz
+  //   Navigator.of(context).pushNamedAndRemoveUntil(Routes.chooseRole, (route) => false);
+  // }
 
   void _logout(BuildContext context) {
     // Limpiar el storage

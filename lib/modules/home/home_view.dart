@@ -62,14 +62,8 @@ class AdministrationView extends StatelessWidget {
               _ItemView('Productos', Icons.production_quantity_limits, () {
                 NavigationService.navigateTo(context, Routes.productsList);
               }),
-              _ItemView('Ventas', Icons.sell, () {
-                NavigationService.navigateTo(context, Routes.saleCreate);
-              }),
-              _ItemView('Mis Ventas', Icons.history, () {
-                NavigationService.navigateTo(context, Routes.mySales);
-              }),
-              _ItemView('Ganancias', Icons.bar_chart, () {
-                NavigationService.navigateTo(context, Routes.earnings);
+              _ItemView('Perfil', Icons.person, () {
+                NavigationService.navigateTo(context, Routes.profile);
               }),
             ],
           ),
@@ -121,8 +115,8 @@ class SellerView extends StatelessWidget {
               _ItemView('Mis Ventas', Icons.history, () {
                 NavigationService.navigateTo(context, Routes.mySales);
               }),
-              _ItemView('Nueva Venta', Icons.add_shopping_cart, () {
-                NavigationService.navigateTo(context, Routes.saleCreate);
+              _ItemView('Mis Productos', Icons.production_quantity_limits, () {
+                NavigationService.navigateTo(context, Routes.sellerProducts);
               }),
               _ItemView('Ganancias', Icons.bar_chart, () {
                 NavigationService.navigateTo(context, Routes.earnings);
