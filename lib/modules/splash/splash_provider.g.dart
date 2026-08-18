@@ -6,13 +6,16 @@ part of 'splash_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(splash)
-const splashProvider = SplashFamily._();
+final splashProvider = SplashFamily._();
 
 final class SplashProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const SplashProvider._({
+  SplashProvider._({
     required SplashFamily super.from,
     required BuildContext super.argument,
   }) : super(
@@ -59,7 +62,7 @@ String _$splashHash() => r'736f96ba05ca814ff8f6cae23494b0d2e7f9f0c1';
 
 final class SplashFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<void>, BuildContext> {
-  const SplashFamily._()
+  SplashFamily._()
     : super(
         retry: null,
         name: r'splashProvider',
@@ -74,6 +77,3 @@ final class SplashFamily extends $Family
   @override
   String toString() => r'splashProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

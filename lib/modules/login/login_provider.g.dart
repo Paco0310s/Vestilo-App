@@ -6,13 +6,16 @@ part of 'login_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(login)
-const loginProvider = LoginFamily._();
+final loginProvider = LoginFamily._();
 
 final class LoginProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const LoginProvider._({
+  LoginProvider._({
     required LoginFamily super.from,
     required (BuildContext, String, String) super.argument,
   }) : super(
@@ -63,7 +66,7 @@ final class LoginFamily extends $Family
           FutureOr<void>,
           (BuildContext, String, String)
         > {
-  const LoginFamily._()
+  LoginFamily._()
     : super(
         retry: null,
         name: r'loginProvider',
@@ -83,10 +86,10 @@ final class LoginFamily extends $Family
 }
 
 @ProviderFor(LoginLoading)
-const loginLoadingProvider = LoginLoadingProvider._();
+final loginLoadingProvider = LoginLoadingProvider._();
 
 final class LoginLoadingProvider extends $NotifierProvider<LoginLoading, bool> {
-  const LoginLoadingProvider._()
+  LoginLoadingProvider._()
     : super(
         from: null,
         argument: null,
@@ -120,7 +123,6 @@ abstract class _$LoginLoading extends $Notifier<bool> {
   @$mustCallSuper
   @override
   void runBuild() {
-    final created = build();
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -130,9 +132,6 @@ abstract class _$LoginLoading extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
